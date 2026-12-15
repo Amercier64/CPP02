@@ -13,7 +13,7 @@
 #ifndef FIXED_HPP
 # define FIXED_HPP
 
-#define FRAC_BITS 8
+# define FRAC_BITS 8
 
 class Fixed {
 
@@ -23,14 +23,22 @@ private:
 
 public:
 
+	void	setRawBits(int const raw);
+	Fixed(int const & src);
 	Fixed(void);
+	Fixed(int const & src);
+	Fixed(float const & src);
 	Fixed(Fixed const & src);
 	~Fixed(void);
 
 	Fixed & operator=(Fixed const & rhs);
 
-	int getRawBits(void) const;
-	void setRawBits(int const raw);
+	int		getRawBits(void) const;
+	void	setRawBits(int const raw);
+	float	toFloat(void) const;
+	int		toInt(void) const;
 };
+
+std::ostream & operator<<(std::ostream & o, Fixed const & fpn);
 
 #endif
