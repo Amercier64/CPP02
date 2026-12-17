@@ -13,6 +13,9 @@
 #include "Fixed.hpp"
 #include <cmath>
 
+static int	get_decimal_part(float const src);
+static float to_decimal_part(int const src);
+static int	my_pow(int const nb, int const exponent);
 
 Fixed::Fixed(void): _val(0) {
 	return ;
@@ -57,7 +60,14 @@ void Fixed::setRawBits(int const raw) {
 }
 
 float Fixed::toFloat(void) const {
+	float	ret;
+	float	decimal_part;
+	int		mask;
 
+	mask = my_pow(2,FRAC_BITS) - 1;
+	decimal_part = to_decimal_part(_val & mask);
+	ret = this->toInt() + decimal_part;
+	return (ret);
 }
 
 int Fixed::toInt(void) const {
@@ -73,7 +83,7 @@ std::ostream & operator<<(std::ostream & o, Fixed const & fpn) {
 	return (o);
 }
 
-static int	get_decimal_part(float const & src)
+static int	get_decimal_part(float const src)
 {
 	int		remainder;
 	int		ret;
@@ -89,5 +99,25 @@ static int	get_decimal_part(float const & src)
 		ret /= 10;
 		remainder = ret % 10;
 	}
+	return (ret);
+}
+
+static float to_decimal_part(int const src)
+{
+	float	ret;
+
+	ret = src;
+	while (ret > 1)
+		ret /= 10;
+	return (ret);
+}
+
+static int	my_pow(int const nb, int const exponent)
+{
+	int	ret;
+
+	ret = 1;
+	for (int i = 0; i < exponent; i++)
+		ret *= nb;
 	return (ret);
 }
