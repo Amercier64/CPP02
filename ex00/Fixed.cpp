@@ -67,6 +67,86 @@ int Fixed::toInt(void) const {
 	return (ret);
 }
 
+bool Fixed::operator>(Fixed const & rhs) const {
+	return (this->_val > rhs.getRawBits());
+}
+
+bool Fixed::operator<(Fixed const & rhs) const {
+	return (rhs > *this);
+}
+
+bool Fixed::operator>=(Fixed const & rhs) const {
+	return (!(*this < rhs));
+}
+
+bool Fixed::operator<=(Fixed const & rhs) const {
+	return (!(*this > rhs));
+}
+
+bool Fixed::operator==(Fixed const & rhs) const {
+	return (this->_val == rhs.getRawBits());
+}
+
+bool Fixed::operator!=(Fixed const & rhs) const {
+	return (!(*this == rhs));
+}
+
+Fixed Fixed::operator+(Fixed const & rhs) const {
+	Fixed	ret;
+
+	ret.setRawBits(this->_val + rhs.getRawBits());
+	return (ret);
+}
+
+Fixed Fixed::operator-(Fixed const & rhs) const {
+	Fixed	ret;
+
+	ret.setRawBits(this->_val - rhs.getRawBits());
+	return (ret);
+}
+
+Fixed Fixed::operator*(Fixed const & rhs) const {
+	long	tmp;
+	Fixed	ret;
+
+	tmp = ((long) (this->_val) * rhs.getRawBits()) >> this->_fractionnal_bits;
+	ret.setRawBits((int) tmp);
+	return (ret);
+}
+
+Fixed Fixed::operator/(Fixed const & rhs) const {
+	long	tmp;
+	Fixed	ret;
+
+	tmp = (((long) (this->_val)) << this->_fractionnal_bits) / rhs.getRawBits();
+	ret.setRawBits((int) tmp);
+	return (ret);
+}
+
+Fixed & Fixed::operator++(void) {
+	++this->_val;
+	return (*this);
+}
+
+Fixed Fixed::operator++(int) const {
+	Fixed	old(*this);
+
+	++old;
+	return (old);
+}
+
+Fixed & Fixed::operator--(void) {
+	--this->_val;
+	return (*this);
+}
+
+Fixed Fixed::operator--(int) const {
+	Fixed	old(*this);
+
+	--old;
+	return (old);
+}
+
 std::ostream & operator<<(std::ostream & o, Fixed const & fpn) {
 	o << fpn.toFloat();
 	return (o);
