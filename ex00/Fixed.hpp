@@ -13,6 +13,8 @@
 #ifndef FIXED_HPP
 # define FIXED_HPP
 
+# include <iostream>
+
 # define FRAC_BITS 8
 
 class Fixed {
@@ -23,8 +25,6 @@ private:
 
 public:
 
-	void	setRawBits(int const raw);
-	Fixed(int const & src);
 	Fixed(void);
 	Fixed(int const & src);
 	Fixed(float const & src);
