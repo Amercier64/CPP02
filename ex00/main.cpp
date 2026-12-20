@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   main.cpp                                           :+:      :+:    :+:   */
+/*   main.cpp                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: amercier <amercier@student.42angouleme.fr  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/11 14:13:00 by amercier          #+#    #+#             */
-/*   Updated: 2026/11/11 14:13:51 by amercier         ###   ########.fr       */
+/*   Created: 2026/12/09 11:09:36 by amercier          #+#    #+#             */
+/*   Updated: 2026/12/09 11:09:38 by amercier         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,18 +14,13 @@
 #include "Fixed.hpp"
 
 int main() {
-	Fixed a;
-	Fixed const b( Fixed( 5.05f ) * Fixed( 2 ) );
+	Fixed	a;
+	Fixed	b(a);
+	Fixed	c;
 
-	std::cout << a << std::endl;
-	std::cout << ++a << std::endl;
-	std::cout << a << std::endl;
-	std::cout << a++ << std::endl;
-	std::cout << a << std::endl;
-	std::cout << b << std::endl;
-	std::cout << a * b << std::endl;
-	std::cout << b / Fixed(2) << std::endl;
-	std::cout << b + Fixed(25.04f) << std::endl;
-	std::cout << b - Fixed(5.06f) << std::endl;
+	c = b;
+	std::cout << a.getRawBits() << std::endl;
+	std::cout << b.getRawBits() << std::endl;
+	std::cout << c.getRawBits() << std::endl;
 	return 0;
 }
