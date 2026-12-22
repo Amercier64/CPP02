@@ -46,9 +46,9 @@ public:
 	Fixed operator/(Fixed const & rhs) const;
 
 	Fixed & operator++(void);
-	Fixed operator++(int) const;
+	Fixed operator++(int);
 	Fixed & operator--(void);
-	Fixed operator--(int) const;
+	Fixed operator--(int);
 
 	static Fixed & min(Fixed & a, Fixed & b);
 	static Fixed const & min(Fixed const & a, Fixed const & b);

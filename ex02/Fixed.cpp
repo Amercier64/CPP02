@@ -12,8 +12,14 @@
 
 #include "Fixed.hpp"
 #include <cmath>
+#include <iostream>
 
 Fixed::Fixed(void): _val(0) {
+	return ;
+}
+
+Fixed::Fixed(Fixed const & src) {
+	*this = src;
 	return ;
 }
 
@@ -28,18 +34,13 @@ Fixed::Fixed(float const & src) {
 	return ;
 }
 
-Fixed::Fixed(Fixed const & src) {
-	*this = src;
-	return ;
-}
-
 Fixed::~Fixed(void) {
 	return ;
 }
 
 Fixed & Fixed::operator=(Fixed const & rhs) {
 	if (this != &rhs)
-		this->_val = rhs.getRawBits();
+		this->_val = rhs._val;
 	return (*this);
 }
 
@@ -68,7 +69,7 @@ int Fixed::toInt(void) const {
 }
 
 bool Fixed::operator>(Fixed const & rhs) const {
-	return (this->_val > rhs.getRawBits());
+	return (this->_val > rhs._val);
 }
 
 bool Fixed::operator<(Fixed const & rhs) const {
@@ -84,7 +85,7 @@ bool Fixed::operator<=(Fixed const & rhs) const {
 }
 
 bool Fixed::operator==(Fixed const & rhs) const {
-	return (this->_val == rhs.getRawBits());
+	return (this->_val == rhs._val);
 }
 
 bool Fixed::operator!=(Fixed const & rhs) const {
@@ -94,14 +95,14 @@ bool Fixed::operator!=(Fixed const & rhs) const {
 Fixed Fixed::operator+(Fixed const & rhs) const {
 	Fixed	ret;
 
-	ret.setRawBits(this->_val + rhs.getRawBits());
+	ret.setRawBits(this->_val + rhs._val);
 	return (ret);
 }
 
 Fixed Fixed::operator-(Fixed const & rhs) const {
 	Fixed	ret;
 
-	ret.setRawBits(this->_val - rhs.getRawBits());
+	ret.setRawBits(this->_val - rhs._val);
 	return (ret);
 }
 
@@ -109,7 +110,7 @@ Fixed Fixed::operator*(Fixed const & rhs) const {
 	long	tmp;
 	Fixed	ret;
 
-	tmp = ((long) (this->_val) * rhs.getRawBits()) >> this->_fractionnal_bits;
+	tmp = ((long) (this->_val) * rhs._val) >> this->_fractionnal_bits;
 	ret.setRawBits((int) tmp);
 	return (ret);
 }
@@ -118,7 +119,7 @@ Fixed Fixed::operator/(Fixed const & rhs) const {
 	long	tmp;
 	Fixed	ret;
 
-	tmp = (((long) (this->_val)) << this->_fractionnal_bits) / rhs.getRawBits();
+	tmp = (((long) (this->_val)) << this->_fractionnal_bits) / rhs._val;
 	ret.setRawBits((int) tmp);
 	return (ret);
 }
@@ -128,10 +129,10 @@ Fixed & Fixed::operator++(void) {
 	return (*this);
 }
 
-Fixed Fixed::operator++(int) const {
+Fixed Fixed::operator++(int) {
 	Fixed	old(*this);
 
-	++old;
+	operator++();
 	return (old);
 }
 
@@ -140,10 +141,10 @@ Fixed & Fixed::operator--(void) {
 	return (*this);
 }
 
-Fixed Fixed::operator--(int) const {
+Fixed Fixed::operator--(int) {
 	Fixed	old(*this);
 
-	--old;
+	operator++();
 	return (old);
 }
 

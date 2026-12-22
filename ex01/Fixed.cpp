@@ -12,38 +12,46 @@
 
 #include "Fixed.hpp"
 #include <cmath>
+#include <iostream>
 
 Fixed::Fixed(void): _val(0) {
+	std::cout << "Default constructor called" << std::endl;
+	return ;
+}
+
+Fixed::Fixed(Fixed const & src) {
+	std::cout << "Copy constructor called" << std::endl;
+	*this = src;
 	return ;
 }
 
 Fixed::Fixed(int const & src) {
+	std::cout << "Int constructor called" << std::endl;
 	this->_val = src;
 	this->_val <<= this->_fractionnal_bits;
 	return ;
 }
 
 Fixed::Fixed(float const & src) {
+	std::cout << "Float constructor called" << std::endl;
 	this->_val = (int) roundf(src * (1 << this->_fractionnal_bits));
 	return ;
 }
 
-Fixed::Fixed(Fixed const & src) {
-	*this = src;
-	return ;
-}
-
 Fixed::~Fixed(void) {
+	std::cout << "Destructor called" << std::endl;
 	return ;
 }
 
 Fixed & Fixed::operator=(Fixed const & rhs) {
+	std::cout << "Copy assignment operator called" << std::endl;
 	if (this != &rhs)
-		this->_val = rhs.getRawBits();
+		this->_val = rhs._val;
 	return (*this);
 }
 
 int Fixed::getRawBits(void) const {
+	std::cout << "getRawBits member function called" << std::endl;
 	return (_val);
 }
 
